@@ -127,6 +127,7 @@ import NodeNoteSidebar from './NodeNoteSidebar.vue'
 import AiCreate from './AiCreate.vue'
 import AiChat from './AiChat.vue'
 import { isCompanyBuild } from '@/config/companyAi'
+import { nodeTextOptions } from '@/config/companyDefaults'
 
 // 注册插件
 MindMap.usePlugin(MiniMap)
@@ -356,6 +357,7 @@ export default {
         fit: false,
         // 公司版用瀏覽器內建 MathML 繪製公式，不向 unpkg 載入 katex 字型
         ...(isCompanyBuild ? { getKatexOutputType: () => 'mathml' } : {}),
+        ...nodeTextOptions,
         layout: layout,
         theme: theme.template,
         themeConfig: theme.config,

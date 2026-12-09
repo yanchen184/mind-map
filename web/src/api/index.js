@@ -1,4 +1,4 @@
-import exampleData from 'simple-mind-map/example/exampleData'
+import { defaultMapData as exampleData } from '@/config/companyDefaults'
 import { simpleDeepClone } from 'simple-mind-map/src/utils/index'
 import Vue from 'vue'
 import vuexStore from '@/store'
