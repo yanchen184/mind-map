@@ -1,6 +1,6 @@
 <template>
   <div class="toolbarContainer" :class="{ isDark: isDark }">
-    <div class="toolbar" ref="toolbarRef">
+    <div class="toolbar" :class="{ hasHub: !!hubUrl }" ref="toolbarRef">
       <!-- 公司版：回大廳、回到起始心智圖 -->
       <div class="toolbarBlock" v-if="hubUrl">
         <a class="toolbarBtn hubLink" :href="hubUrl">
@@ -644,6 +644,17 @@ export default {
     font-weight: 400;
     color: rgba(26, 26, 26, 0.8);
     z-index: 2;
+
+    // 公司版窄螢幕：工具列靠左、可橫向捲動，回大廳永遠在畫面內
+    &.hasHub {
+      @media (max-width: 1100px) {
+        left: 0;
+        transform: none;
+        max-width: 100vw;
+        overflow-x: auto;
+        padding: 0 12px 8px;
+      }
+    }
 
     .toolbarBlock {
       display: flex;
