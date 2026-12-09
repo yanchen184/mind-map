@@ -15,7 +15,7 @@ import { getLang } from '@/api'
 Vue.config.productionTip = false
 const bus = new Vue()
 Vue.prototype.$bus = bus
-Vue.use(ElementUI)
+Vue.use(ElementUI, { i18n: (key, value) => i18n.t(key, value) })
 Vue.use(VueViewer)
 
 const initApp = () => {
