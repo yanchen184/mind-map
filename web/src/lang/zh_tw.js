@@ -304,6 +304,9 @@ export default {
     reserve: '保留'
   },
   toolbar: {
+    backToHub: '回大廳',
+    newMap: '新心智圖',
+    newMapConfirm: '會清空目前畫布、回到預設心智圖。需要保留的話請先匯出。確定要開始新的心智圖嗎？',
     undo: '復原',
     redo: '重做',
     insertSiblingNode: '同層節點',

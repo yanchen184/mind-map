@@ -310,6 +310,9 @@ export default {
     reserve: 'Reserve'
   },
   toolbar: {
+    backToHub: 'AI Hub',
+    newMap: 'New map',
+    newMapConfirm: 'This clears the current canvas and returns to the default map. Export first if you want to keep it. Start a new map?',
     undo: 'Undo',
     redo: 'Redo',
     insertSiblingNode: 'Sibling node',

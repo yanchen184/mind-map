@@ -14,3 +14,5 @@ export const defaultLang = process.env.VUE_APP_DEFAULT_LANG || 'zh'
 
 // 公司內網版：關掉會連到外部網站的入口（下載客戶端、GitHub、官網）
 export const isCompanyBuild = process.env.VUE_APP_COMPANY_BUILD === 'true'
+// 公司版頂部「回大廳」連結；未設定時不顯示
+export const hubUrl = process.env.VUE_APP_HUB_URL || ''

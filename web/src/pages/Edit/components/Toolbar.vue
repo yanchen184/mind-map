@@ -1,6 +1,21 @@
 <template>
   <div class="toolbarContainer" :class="{ isDark: isDark }">
     <div class="toolbar" ref="toolbarRef">
+      <!-- 公司版：回大廳、回到起始心智圖 -->
+      <div class="toolbarBlock" v-if="hubUrl">
+        <a class="toolbarBtn hubLink" :href="hubUrl">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="text">{{ $t('toolbar.backToHub') }}</span>
+        </a>
+        <div class="toolbarBtn" @click="startNewMap">
+          <span class="icon iconfont iconxinjian"></span>
+          <span class="text">{{ $t('toolbar.newMap') }}</span>
+        </div>
+      </div>
       <!-- 节点操作 -->
       <div class="toolbarBlock">
         <ToolbarNodeBtnList :list="horizontalList"></ToolbarNodeBtnList>
@@ -153,9 +168,10 @@ import Import from './Import.vue'
 import { mapState } from 'vuex'
 import { Notification } from 'element-ui'
 import { defaultMapData as exampleData } from '@/config/companyDefaults'
+import { hubUrl } from '@/config/companyAi'
 import { getData } from '../../../api'
 import ToolbarNodeBtnList from './ToolbarNodeBtnList.vue'
-import { throttle, isMobile } from 'simple-mind-map/src/utils/index'
+import { throttle, isMobile, simpleDeepClone } from 'simple-mind-map/src/utils/index'
 
 // 工具栏
 let fileHandle = null
@@ -194,6 +210,7 @@ export default {
   data() {
     return {
       isMobile: isMobile(),
+      hubUrl,
       horizontalList: [],
       verticalList: [],
       showMoreBtn: true,
@@ -479,6 +496,21 @@ export default {
       this.waitingWriteToLocalFile = false
     },
 
+    // 公司版：清空畫布回到預設心智圖，先確認以免誤蓋目前內容
+    async startNewMap() {
+      try {
+        await this.$confirm(
+          this.$t('toolbar.newMapConfirm'),
+          this.$t('toolbar.newMap'),
+          { type: 'warning' }
+        )
+      } catch (cancel) {
+        return
+      }
+      this.$store.commit('setIsHandleLocalFile', false)
+      this.$bus.$emit('setData', simpleDeepClone(exampleData))
+    },
+
     // 创建本地文件
     async createNewLocalFile() {
       await this.createLocalFile(exampleData)
@@ -760,6 +792,15 @@ export default {
 
       .text {
         margin-top: 3px;
+      }
+
+      &.hubLink {
+        color: inherit;
+        text-decoration: none;
+
+        .icon {
+          align-items: center;
+        }
       }
     }
   }

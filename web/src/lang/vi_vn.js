@@ -308,6 +308,9 @@ export default {
     reserve: 'Giữ lại'
   },
   toolbar: {
+    backToHub: 'AI Hub',
+    newMap: 'New map',
+    newMapConfirm: 'This clears the current canvas and returns to the default map. Export first if you want to keep it. Start a new map?',
     undo: 'Hoàn tác',
     redo: 'Làm lại',
     insertSiblingNode: 'Nút cùng cấp',
