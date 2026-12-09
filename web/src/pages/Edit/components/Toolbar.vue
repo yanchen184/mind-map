@@ -808,6 +808,8 @@ export default {
       &.hubLink {
         color: inherit;
         text-decoration: none;
+        // <a> 在區塊內是唯一的 a，會被 :last-of-type 歸零右距
+        margin-right: 20px;
 
         .icon {
           align-items: center;
