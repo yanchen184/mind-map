@@ -1,6 +1,21 @@
 <template>
   <div class="toolbarContainer" :class="{ isDark: isDark }">
-    <div class="toolbar" ref="toolbarRef">
+    <div class="toolbar" :class="{ hasHub: !!hubUrl }" ref="toolbarRef">
+      <!-- 公司版：回大廳、回到起始心智圖 -->
+      <div class="toolbarBlock" v-if="hubUrl">
+        <a class="toolbarBtn hubLink" :href="hubUrl">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="text">{{ $t('toolbar.backToHub') }}</span>
+        </a>
+        <div class="toolbarBtn" @click="startNewMap">
+          <span class="icon iconfont iconxinjian"></span>
+          <span class="text">{{ $t('toolbar.newMap') }}</span>
+        </div>
+      </div>
       <!-- 节点操作 -->
       <div class="toolbarBlock">
         <ToolbarNodeBtnList :list="horizontalList"></ToolbarNodeBtnList>
@@ -152,10 +167,11 @@ import Export from './Export.vue'
 import Import from './Import.vue'
 import { mapState } from 'vuex'
 import { Notification } from 'element-ui'
-import exampleData from 'simple-mind-map/example/exampleData'
+import { defaultMapData as exampleData } from '@/config/companyDefaults'
+import { hubUrl, isCompanyBuild } from '@/config/companyAi'
 import { getData } from '../../../api'
 import ToolbarNodeBtnList from './ToolbarNodeBtnList.vue'
-import { throttle, isMobile } from 'simple-mind-map/src/utils/index'
+import { throttle, isMobile, simpleDeepClone } from 'simple-mind-map/src/utils/index'
 
 // 工具栏
 let fileHandle = null
@@ -194,6 +210,7 @@ export default {
   data() {
     return {
       isMobile: isMobile(),
+      hubUrl,
       horizontalList: [],
       verticalList: [],
       showMoreBtn: true,
@@ -228,6 +245,9 @@ export default {
         res = res.filter(item => {
           return item !== 'ai'
         })
+      } else if (isCompanyBuild) {
+        // 公司版把 AI 放最前面，工具列寬度不夠時也不會被收進「更多」
+        res = ['ai', ...res.filter(item => item !== 'ai')]
       }
       return res
     }
@@ -479,6 +499,21 @@ export default {
       this.waitingWriteToLocalFile = false
     },
 
+    // 公司版：清空畫布回到預設心智圖，先確認以免誤蓋目前內容
+    async startNewMap() {
+      try {
+        await this.$confirm(
+          this.$t('toolbar.newMapConfirm'),
+          this.$t('toolbar.newMap'),
+          { type: 'warning' }
+        )
+      } catch (cancel) {
+        return
+      }
+      this.$store.commit('setIsHandleLocalFile', false)
+      this.$bus.$emit('setData', simpleDeepClone(exampleData))
+    },
+
     // 创建本地文件
     async createNewLocalFile() {
       await this.createLocalFile(exampleData)
@@ -612,6 +647,17 @@ export default {
     font-weight: 400;
     color: rgba(26, 26, 26, 0.8);
     z-index: 2;
+
+    // 公司版窄螢幕：工具列靠左、可橫向捲動，回大廳永遠在畫面內
+    &.hasHub {
+      @media (max-width: 1100px) {
+        left: 0;
+        transform: none;
+        max-width: 100vw;
+        overflow-x: auto;
+        padding: 0 12px 8px;
+      }
+    }
 
     .toolbarBlock {
       display: flex;
@@ -760,6 +806,17 @@ export default {
 
       .text {
         margin-top: 3px;
+      }
+
+      &.hubLink {
+        color: inherit;
+        text-decoration: none;
+        // <a> 在區塊內是唯一的 a，會被 :last-of-type 歸零右距
+        margin-right: 20px;
+
+        .icon {
+          align-items: center;
+        }
       }
     }
   }

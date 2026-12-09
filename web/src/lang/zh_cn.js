@@ -303,6 +303,9 @@ export default {
     reserve: '保留'
   },
   toolbar: {
+    backToHub: '回大厅',
+    newMap: '新思维导图',
+    newMapConfirm: '将清空当前画布、回到默认思维导图。需要保留请先导出。确定要开始新的思维导图吗？',
     undo: '回退',
     redo: '前进',
     insertSiblingNode: '同级节点',
@@ -458,6 +461,7 @@ export default {
     delete: '删除此标签'
   },
   ai: {
+    managedModelTip: '由公司内网 AI（{model}）生成，数据不会传到公司外。',
     chatTitle: 'AI对话',
     clearRecords: '清空记录',
     connectFailedTitle: '客户端连接失败提示',

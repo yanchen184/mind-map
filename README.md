@@ -13,6 +13,30 @@
 
 本项目包含两部分：开源的JavaScript库和闭源的客户端软件。
 
+# 公司版改動
+
+wez 內網版：預設繁中、AI 固定走內網 vLLM、不連外。瀏覽器 → gateway（統一登入）→ 本容器 nginx → `/ai/` 檢查 → vLLM。
+
+| 項目 | 位置 |
+|------|------|
+| 開關與 AI 模型 | `web/.env`、`web/src/config/companyAi.js` |
+| 呼叫同網址 `/ai/` 代理，不帶 API key | `web/src/utils/ai.js`、`web/src/store.js` |
+| 隱藏 AI 設定、下載客戶端、GitHub、官網入口 | `AiCreate.vue`、`AiChat.vue`、`NavigatorToolbar.vue`、`Edit.vue` |
+| 預設語系 zhtw、繁中用詞、提示詞要求繁中 | `web/src/api/index.js`、`web/src/lang/*`、`web/src/config/zhtw.js` |
+| 標題、favicon、移除第三方統計 | `web/public/index.html`、`web/public/logo.svg` |
+| 公式用 MathML，不向 unpkg 載字型 | `Edit.vue` |
+| nginx：只放行指定模型、max_tokens ≤ 4096、本文 ≤ 64KB、每 IP 10 次／分 | `company/nginx.conf`、`company/ai-guard.js` |
+| 映像與部署 | `company/Dockerfile`、`company/docker-compose.yml` |
+
+清空 `web/.env` 的 `VUE_APP_AI_PROXY_API` 就回到上游的自填 API key 行為。
+
+部署（wez，目錄 `~/simple-mind-map`，`docker-compose.yml` 複製自 `company/`，原始碼 clone 在 `./src`）：
+
+```bash
+git -C src pull
+IMAGE_TAG=$(git -C src rev-parse --short HEAD) docker compose up -d --build
+```
+
 # 库、Web
 
 > 即本仓库中的代码，目前已停止维护。

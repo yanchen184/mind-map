@@ -104,15 +104,15 @@
             <span class="iconfont iconAIshengcheng"></span>
             {{ $t('navigatorToolbar.ai') }}
           </el-dropdown-item>
-          <el-dropdown-item command="client">
+          <el-dropdown-item v-if="!isCompanyBuild" command="client">
             <span class="iconfont iconxiazai"></span>
             {{ $t('navigatorToolbar.downloadClient') }}
           </el-dropdown-item>
-          <el-dropdown-item command="github">
+          <el-dropdown-item v-if="!isCompanyBuild" command="github">
             <span class="iconfont icongithub"></span>
             Github
           </el-dropdown-item>
-          <el-dropdown-item command="site">
+          <el-dropdown-item v-if="!isCompanyBuild" command="site">
             <span class="iconfont iconwangzhan"></span>
             {{ $t('navigatorToolbar.site') }}
           </el-dropdown-item>
@@ -132,6 +132,7 @@ import Scale from './Scale.vue'
 import Fullscreen from './Fullscreen.vue'
 import MouseAction from './MouseAction.vue'
 import { langList } from '@/config'
+import { isCompanyBuild } from '@/config/companyAi'
 import i18n from '@/i18n'
 import { storeLang, getLang } from '@/api'
 import { mapState, mapMutations } from 'vuex'
@@ -155,6 +156,7 @@ export default {
     return {
       version: pkg.version,
       langList,
+      isCompanyBuild,
       lang: '',
       openMiniMap: false
     }
