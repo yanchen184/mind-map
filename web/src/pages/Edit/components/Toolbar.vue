@@ -168,7 +168,7 @@ import Import from './Import.vue'
 import { mapState } from 'vuex'
 import { Notification } from 'element-ui'
 import { defaultMapData as exampleData } from '@/config/companyDefaults'
-import { hubUrl } from '@/config/companyAi'
+import { hubUrl, isCompanyBuild } from '@/config/companyAi'
 import { getData } from '../../../api'
 import ToolbarNodeBtnList from './ToolbarNodeBtnList.vue'
 import { throttle, isMobile, simpleDeepClone } from 'simple-mind-map/src/utils/index'
@@ -245,6 +245,9 @@ export default {
         res = res.filter(item => {
           return item !== 'ai'
         })
+      } else if (isCompanyBuild) {
+        // 公司版把 AI 放最前面，工具列寬度不夠時也不會被收進「更多」
+        res = ['ai', ...res.filter(item => item !== 'ai')]
       }
       return res
     }
