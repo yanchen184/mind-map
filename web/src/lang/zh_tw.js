@@ -509,7 +509,7 @@ export default {
     configurationMissing: '設定缺失',
     aiCreateMsgPrefix: '幫我寫一個【',
     aiCreateMsgPostfix:
-      '】，需要以Markdown格式回傳，並且只能使用Markdown的標題和無序列表兩種語法，可以支援多層巢狀。節點文字預設用繁體中文。只需回傳內容即可。',
+      '】，需要以Markdown格式回傳，第一行必須是一級標題，並且只能使用Markdown的標題和無序列表兩種語法，可以支援多層巢狀。主題資訊不足時，請自行假設合理情境產出完整內容，不要反問。節點文字預設用繁體中文。只需回傳內容即可。',
     aiCreatePartMsgPrefix: '我有一個主題為【',
     aiCreatePartMsgCenter: '】的心智圖，幫我續寫其中一個內容為【',
     aiCreatePartMsgPostfix: '】的節點的下級內容',

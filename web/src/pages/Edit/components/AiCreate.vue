@@ -259,7 +259,10 @@ export default {
         port: this.aiConfig.port
       })
       this.aiInstance.init('huoshan', this.aiConfig)
-      this.mindMap.renderer.setRootNodeCenter()
+      // 畫布資料為空（root 為 null）時沒有節點可置中，直接呼叫會丟例外、遮罩關不掉
+      if (this.mindMap.renderer.root) {
+        this.mindMap.renderer.setRootNodeCenter()
+      }
       this.mindMap.setData(null)
       this.aiInstance.request(
         {
