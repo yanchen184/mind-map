@@ -1,0 +1,16 @@
+# wez 心智圖：只綁 docker0 與本機，區網走統一登入 gateway 的 10.1.1.7:8768。
+# 部署目錄 ~/simple-mind-map/：本檔放這裡，原始碼 clone 在 ./src。
+name: simple-mind-map
+
+services:
+  app:
+    build:
+      context: ./src
+      dockerfile: company/Dockerfile
+    image: simple-mind-map-wez:${IMAGE_TAG:-latest}
+    container_name: simple-mind-map
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - "172.17.0.1:8768:80"
+      - "127.0.0.1:8768:80"

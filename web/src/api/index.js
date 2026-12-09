@@ -2,6 +2,7 @@ import exampleData from 'simple-mind-map/example/exampleData'
 import { simpleDeepClone } from 'simple-mind-map/src/utils/index'
 import Vue from 'vue'
 import vuexStore from '@/store'
+import { defaultLang } from '@/config/companyAi'
 
 const SIMPLE_MIND_MAP_DATA = 'SIMPLE_MIND_MAP_DATA'
 const SIMPLE_MIND_MAP_CONFIG = 'SIMPLE_MIND_MAP_CONFIG'
@@ -105,14 +106,14 @@ export const storeLang = lang => {
 // 获取存储的语言
 export const getLang = () => {
   if (window.takeOverApp) {
-    return window.takeOverAppMethods.getLanguage() || 'zh'
+    return window.takeOverAppMethods.getLanguage() || defaultLang
   }
   let lang = localStorage.getItem(SIMPLE_MIND_MAP_LANG)
   if (lang) {
     return lang
   }
-  storeLang('zh')
-  return 'zh'
+  storeLang(defaultLang)
+  return defaultLang
 }
 
 // 存储本地配置

@@ -51,7 +51,10 @@
         <div class="tip warning">
           {{ $t('ai.importantTip') }}
         </div>
-        <div class="tip">
+        <div class="tip" v-if="managedAi">
+          {{ $t('ai.managedModelTip', { model: managedAi.label }) }}
+        </div>
+        <div class="tip" v-else>
           {{ $t('ai.wantModifyAiConfigTip')
           }}<el-button size="small" @click="showAiConfigDialog">{{
             $t('ai.modifyAIConfiguration')
@@ -77,7 +80,10 @@
         $t('ai.stopGenerating')
       }}</el-button>
     </div>
-    <AiConfigDialog v-model="aiConfigDialogVisible"></AiConfigDialog>
+    <AiConfigDialog
+      v-if="!managedAi"
+      v-model="aiConfigDialogVisible"
+    ></AiConfigDialog>
     <!-- AI续写 -->
     <el-dialog
       class="createDialog"
@@ -103,6 +109,7 @@
 
 <script>
 import Ai from '@/utils/ai'
+import { managedAi } from '@/config/companyAi'
 import { transformMarkdownTo } from 'simple-mind-map/src/parse/markdownTo'
 import {
   createUid,
@@ -136,6 +143,7 @@ export default {
       createDialogVisible: false,
       aiInput: '',
       aiCreatingMaskVisible: false,
+      managedAi,
       aiConfigDialogVisible: false,
 
       mindMapDataCache: '',
@@ -169,6 +177,7 @@ export default {
   methods: {
     // 显示AI配置修改弹窗
     showAiConfigDialog() {
+      if (managedAi) return
       this.aiConfigDialogVisible = true
     },
 
@@ -189,6 +198,8 @@ export default {
 
     // 检测ai是否可用
     async aiTest() {
+      // 公司版由反向代理接 AI，不需要檢查 API key 與本機客戶端
+      if (managedAi) return
       // 检查配置
       if (
         !(

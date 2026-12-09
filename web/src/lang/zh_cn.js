@@ -458,6 +458,7 @@ export default {
     delete: '删除此标签'
   },
   ai: {
+    managedModelTip: '由公司内网 AI（{model}）生成，数据不会传到公司外。',
     chatTitle: 'AI对话',
     clearRecords: '清空记录',
     connectFailedTitle: '客户端连接失败提示',

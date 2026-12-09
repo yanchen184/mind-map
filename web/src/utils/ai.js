@@ -1,3 +1,5 @@
+import { managedAi } from '@/config/companyAi'
+
 class Ai {
   constructor(options = {}) {
     this.options = options
@@ -73,7 +75,34 @@ class Ai {
 
   async postMsg(data) {
     this.controller = new AbortController()
-    const res = await fetch(`http://localhost:${this.options.port}/ai/chat`, {
+    const res = managedAi
+      ? await this.postToManagedApi(data)
+      : await this.postToLocalClient(data)
+    if (res.status && res.status !== 200) {
+      throw new Error('请求失败')
+    }
+    return res.body.getReader()
+  }
+
+  // 公司版：直接送到同網址的反向代理，不帶 API key
+  postToManagedApi(data) {
+    return fetch(managedAi.api, {
+      signal: this.controller.signal,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: managedAi.model,
+        stream: true,
+        max_tokens: managedAi.maxTokens,
+        ...data
+      })
+    })
+  }
+
+  postToLocalClient(data) {
+    return fetch(`http://localhost:${this.options.port}/ai/chat`, {
       signal: this.controller.signal,
       method: 'POST',
       headers: {
@@ -87,10 +116,6 @@ class Ai {
         }
       })
     })
-    if (res.status && res.status !== 200) {
-      throw new Error('请求失败')
-    }
-    return res.body.getReader()
   }
 
   handleChunkData(chunk) {

@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import { storeLocalConfig } from '@/api'
+import { managedAi } from '@/config/companyAi'
 
 Vue.use(Vuex)
 
@@ -28,9 +29,11 @@ const store = new Vuex.Store({
     extraTextOnExport: '', // 导出时底部添加的文字
     isDragOutlineTreeNode: false, // 当前是否正在拖拽大纲树的节点
     aiConfig: {
-      api: 'http://ark.cn-beijing.volces.com/api/v3/chat/completions',
+      api: managedAi
+        ? managedAi.api
+        : 'http://ark.cn-beijing.volces.com/api/v3/chat/completions',
       key: '',
-      model: '',
+      model: managedAi ? managedAi.model : '',
       port: 3456,
       method: 'POST'
     },
@@ -50,7 +53,8 @@ const store = new Vuex.Store({
       const aiConfigKeys = Object.keys(state.aiConfig)
       Object.keys(data).forEach(key => {
         if (aiConfigKeys.includes(key)) {
-          state.aiConfig[key] = data[key]
+          // 公司版 AI 設定固定，不讓本機儲存的舊設定覆蓋
+          if (!managedAi) state.aiConfig[key] = data[key]
         } else {
           state.localConfig[key] = data[key]
         }

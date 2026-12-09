@@ -6,7 +6,7 @@
           <span class="el-icon-delete"></span>
           {{ $t('ai.clearRecords') }}
         </el-button>
-        <el-button size="mini" @click="modifyAiConfig">
+        <el-button v-if="!managedAi" size="mini" @click="modifyAiConfig">
           <span class="el-icon-edit"></span>
           {{ $t('ai.modifyAIConfiguration') }}
         </el-button>
@@ -62,6 +62,7 @@ import Sidebar from './Sidebar.vue'
 import { mapState } from 'vuex'
 import { createUid } from 'simple-mind-map/src/utils'
 import MarkdownIt from 'markdown-it'
+import { managedAi } from '@/config/companyAi'
 
 let md = null
 
@@ -71,6 +72,7 @@ export default {
   },
   data() {
     return {
+      managedAi,
       text: '',
       chatList: [],
       isCreating: false

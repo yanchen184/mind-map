@@ -126,6 +126,7 @@ import NodeImgPlacementToolbar from './NodeImgPlacementToolbar.vue'
 import NodeNoteSidebar from './NodeNoteSidebar.vue'
 import AiCreate from './AiCreate.vue'
 import AiChat from './AiChat.vue'
+import { isCompanyBuild } from '@/config/companyAi'
 
 // 注册插件
 MindMap.usePlugin(MiniMap)
@@ -353,6 +354,8 @@ export default {
         el: this.$refs.mindMapContainer,
         data: root,
         fit: false,
+        // 公司版用瀏覽器內建 MathML 繪製公式，不向 unpkg 載入 katex 字型
+        ...(isCompanyBuild ? { getKatexOutputType: () => 'mathml' } : {}),
         layout: layout,
         theme: theme.template,
         themeConfig: theme.config,
@@ -629,6 +632,7 @@ export default {
 
     // 网页版试用提示
     webTip() {
+      if (isCompanyBuild) return
       const storageKey = 'webUseTip'
       const data = localStorage.getItem(storageKey)
       if (data) {

@@ -300,7 +300,7 @@ export const shortcutKeyList = [
       },
       {
         icon: 'iconzhengli',
-        name: '一鍵整理版面配置',
+        name: '一鍵整理版面',
         value: `${ctrl} + L`
       },
       {
@@ -445,7 +445,7 @@ export const sidebarTriggerList = [
   //   icon: 'iconAIshengcheng'
   // },
   {
-    name: '設置',
+    name: '設定',
     value: 'setting',
     icon: 'iconshezhi'
   },
@@ -462,7 +462,7 @@ export const downTypeList = [
     name: '思緒檔案',
     type: 'smm',
     icon: 'iconwenjian',
-    desc: 'SimpleMindMap私有格式，可用于再次導入，客戶端可直接編輯'
+    desc: 'SimpleMindMap私有格式，可用於再次匯入，用戶端可直接編輯'
   },
   {
     name: '圖片',
@@ -480,43 +480,43 @@ export const downTypeList = [
     name: 'PDF',
     type: 'pdf',
     icon: 'iconpdf',
-    desc: '適合查看浏覽和打印'
+    desc: '適合查看瀏覽和列印'
   },
   {
     name: 'Markdown',
     type: 'md',
     icon: 'iconmarkdown',
-    desc: 'md文本格式，便于其他軟件打開'
+    desc: 'md文字格式，便於其他軟體打開'
   },
   {
     name: 'XMind',
     type: 'xmind',
     icon: 'iconxmind',
-    desc: 'XMind軟件格式'
+    desc: 'XMind軟體格式'
   },
   {
     name: 'Txt',
     type: 'txt',
     icon: 'iconTXT',
-    desc: '純文本文件'
+    desc: '純文字檔案'
   },
   {
     name: 'Excel',
     type: 'xlsx',
     icon: 'iconfile-excel',
-    desc: '表格文本形式，可用Excel軟件編輯'
+    desc: '表格文字形式，可用Excel軟體編輯'
   },
   {
     name: 'FreeMind',
     type: 'mm',
     icon: 'iconfreemind',
-    desc: 'FreeMind軟件格式'
+    desc: 'FreeMind軟體格式'
   },
   {
     name: 'JSON',
     type: 'json',
     icon: 'iconjson',
-    desc: '流行的數據交換格式，可用于再次導入'
+    desc: '流行的資料交換格式，可用於再次匯入'
   },
 ]
 
@@ -632,14 +632,14 @@ export const linearGradientDirList = [
   }
 ]
 
-// 文本对齐方式
+// 文字对齐方式
 export const alignList = [
   {
     name: '左對齊',
     value: 'left'
   },
   {
-    name: '居中對齊',
+    name: '置中對齊',
     value: 'center'
   },
   {
@@ -655,7 +655,7 @@ export const layoutGroupList = [
     list: ['logicalStructure', 'logicalStructureLeft']
   },
   {
-    name: '思維導圖',
+    name: '心智圖',
     list: ['mindMap']
   },
   {
